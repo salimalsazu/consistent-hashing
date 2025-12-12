@@ -1,0 +1,30 @@
+{
+  "name": "consistent-hashing-prisma-express",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node --loader ts-node/esm src/server.ts",
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/server.js",
+    "prisma:generate": "prisma generate",
+    "migrate:shard:a": "cross-env DATABASE_URL=$DATABASE_URL_SHARD_A prisma migrate deploy",
+    "migrate:shard:b": "cross-env DATABASE_URL=$DATABASE_URL_SHARD_B prisma migrate deploy",
+    "migrate:shard:c": "cross-env DATABASE_URL=$DATABASE_URL_SHARD_C prisma migrate deploy",
+    "migrate:all": "node scripts/migrateAllShards.js",
+    "seed:demo": "ts-node --transpile-only scripts/printShards.ts"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.0.0",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.21",
+    "@types/node": "^25.0.1",
+    "cross-env": "^7.0.3",
+    "prisma": "^6.0.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3"
+  }
+}
